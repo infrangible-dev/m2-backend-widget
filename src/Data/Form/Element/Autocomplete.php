@@ -281,10 +281,12 @@ class Autocomplete extends Text
                         itemLabelNode.appendTo(itemNode);
                         return itemNode
                     };
-                    $.getJSON('$valueUrl', {}, function(data, status, xhr) {
-                        $('#$htmlId').val(data.value);
-                        $('#$htmlId').addClass('selected');
-                    });
+                    if ($('#$valueHtmlId').val()) {
+                        $.getJSON('$valueUrl', {}, function(data, status, xhr) {
+                            $('#$htmlId').val(data.value);
+                            $('#$htmlId').addClass('selected');
+                        });
+                    }
                 },
                 open: function() {
                     $('ul.ui-menu').width($(this).innerWidth());

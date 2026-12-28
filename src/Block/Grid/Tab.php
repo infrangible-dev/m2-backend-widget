@@ -74,6 +74,9 @@ abstract class Tab extends Grid
 
         $this->parentObjectKey = $this->stringArgument($data, 'parent_object_key');
         $this->parentObjectValue = $this->stringArgument($data, 'parent_object_value');
+
+        // there is no such action in tabs, and with it, Magento does not pass clicks on links to the row click callback
+        $this->allowMassDelete = false;
     }
 
     /**
@@ -179,7 +182,7 @@ abstract class Tab extends Grid
                                     }
                                 }
                                 window.scrollTo({
-                                    top: grid.find('[data-role=messages] :first').offset().top - 100,
+                                    top: tab.offset().top - 100,
                                     behavior: 'instant'
                                 });
                             },

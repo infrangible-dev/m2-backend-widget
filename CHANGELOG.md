@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.0.8
+
+### Fixed
+
+- Forms of new objects with a search field, for example for products, requested the name of the selected object although
+  none was selected. This caused an error 500 in the background and an entry in the exception log.
+- "Delete" in a list on the page of a product or another object showed a page with raw JSON instead of the updated list,
+  and unsaved changes were lost, if the module allows to delete several objects at once.
+
 ## 4.0.7
 
 ### Changed
