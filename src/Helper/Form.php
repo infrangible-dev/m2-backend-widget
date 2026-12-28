@@ -3967,6 +3967,7 @@ class Form
      * @param string $objectFieldName
      * @param string $label
      * @param bool $required
+     * @param mixed $parentObjectValue the ID of the product if the form is on its page
      *
      * @return void
      */
@@ -3977,17 +3978,16 @@ class Form
         string $objectProductIdFieldName,
         string $objectFieldName,
         string $label,
-        bool $required = false
+        bool $required = false,
+        mixed $parentObjectValue = null
     ): void {
         $valueOptions = [];
 
-        if ($object->getId()) {
-            $productId = $object->getDataUsingMethod($objectProductIdFieldName);
+        $productId =
+            $object->getId() ? $object->getDataUsingMethod($objectProductIdFieldName) : $parentObjectValue;
 
-            if ($productId) {
-                $valueOptions =
-                    $this->productOptionHelper->getProductOptionValues($this->variables->intValue($productId));
-            }
+        if ($productId) {
+            $valueOptions = $this->productOptionHelper->getProductOptionValues($this->variables->intValue($productId));
         }
 
         $this->addOptionsField(

@@ -2312,7 +2312,8 @@ abstract class Form extends Generic
             $objectProductIdFieldName,
             $objectFieldName,
             $label,
-            $required
+            $required,
+            $this->parentObjectValue
         );
     }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.9
+
+### Fixed
+
+- The field for the value of a product option (`addProductOptionValueField()`) was empty when a new object was added on the
+  page of a product, so the value could not be selected.
+
 ## 4.0.8
 
 ### Fixed
