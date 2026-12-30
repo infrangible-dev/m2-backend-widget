@@ -133,8 +133,13 @@ abstract class MassExport extends Edit
                 // phpcs:ignore Magento2.Functions.DiscouragedFunction -- in-memory stream, not a file
                 $rawData->setContents((string)stream_get_contents($dataSink));
                 $rawData->setHeader(
-                    'Content-Type:',
+                    'Content-Type',
                     'text/csv; charset=UTF-8',
+                    true
+                );
+                $rawData->setHeader(
+                    'Content-Disposition',
+                    sprintf('attachment; filename="%s"', $this->getExportFileName()),
                     true
                 );
                 // phpcs:ignore Magento2.Functions.DiscouragedFunction -- in-memory stream, not a file
@@ -182,6 +187,18 @@ abstract class MassExport extends Edit
     // phpcs:ignore Magento2.CodeAnalysis.EmptyBlock -- hook
     protected function afterExport(AbstractModel $object): void
     {
+    }
+
+    /**
+     * Returns the name of the exported file, by default the name of the object and the date.
+     *
+     * @return string
+     */
+    protected function getExportFileName(): string
+    {
+        $name = strtolower((string)preg_replace('/[^A-Za-z0-9]+/', '_', $this->getObjectName()));
+
+        return sprintf('%s-%s.csv', $name, gmdate('Y-m-d'));
     }
 
     /**

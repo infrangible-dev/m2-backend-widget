@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.10
+
+### Fixed
+
+- "Export" in lists showed the data in the browser instead of saving a CSV file. The file is named after the object and
+  the date, which modules can change with `getExportFileName()`.
+
 ## 4.0.9
 
 ### Fixed
