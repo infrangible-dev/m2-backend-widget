@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.11
+
+### Fixed
+
+- Forms loaded two files that Magento has removed (`jquery.fileupload-ui.css` and `jquery.fileupload-ui.js`). In the
+  developer mode, the answer to each missing file started a new admin session: search fields, for example for products,
+  stayed empty when an object was edited, and the next click ended on the login page.
+
 ## 4.0.10
 
 ### Fixed
